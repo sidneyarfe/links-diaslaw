@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<title>Dias Advocacia & Consultoria | Links</title>
+<meta name="description" content="Dias Advocacia & Consultoria — Soluções Jurídicas Completas para Empresas e Pessoas Físicas. Acesse nossos links."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+:root{
+  --bg-deep:#0d0a07;
+  --bg-card:#1a1410;
+  --bg-card-hover:#221c14;
+  --gold:#C8A96E;
+  --gold-light:#D4B87A;
+  --gold-dark:#A8894E;
+  --text-primary:#F5F0E8;
+  --text-secondary:#A89B8C;
+  --text-muted:#7A6F62;
+  --border:#2a2318;
+  --border-hover:#C8A96E;
+}
+
+body{
+  background:var(--bg-deep);
+  color:var(--text-primary);
+  font-family:'Inter',sans-serif;
+  font-weight:400;
+  line-height:1.6;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* Subtle background texture */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Ambient gold glow */
+body::after{
+  content:'';
+  position:fixed;
+  width:500px;
+  height:500px;
+  background:radial-gradient(circle,rgba(200,169,110,.08) 0%,transparent 70%);
+  top:-100px;
+  left:50%;
+  transform:translateX(-50%);
+  pointer-events:none;
+  z-index:0;
+}
+
+.container{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:480px;
+  padding:44px 18px 52px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+@media(max-width:480px){
+  .container{padding:36px 16px 44px;}
+}
+
+/* ===== PROFILE SECTION ===== */
+.profile{
+  text-align:center;
+  margin-bottom:36px;
+  animation:fadeInDown .6s ease both;
+}
+
+.avatar-ring{
+  width:160px;
+  height:160px;
+  border-radius:16px;
+  background:conic-gradient(from 0deg,var(--gold),var(--gold-dark),var(--gold),var(--gold-light),var(--gold));
+  padding:2px;
+  margin:0 auto 22px;
+  animation:ringPulse 3s ease-in-out infinite;
+}
+
+.avatar-inner{
+  width:100%;
+  height:100%;
+  border-radius:14px;
+  background:var(--bg-card);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  padding:12px;
+}
+
+.avatar-inner img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+@media(max-width:380px){
+  .avatar-ring{width:140px;height:140px;}
+}
+
+.profile-name{
+  font-family:'Inter',sans-serif;
+  font-size:21px;
+  font-weight:600;
+  color:var(--text-primary);
+  margin-bottom:6px;
+  letter-spacing:.02em;
+  line-height:1.3;
+}
+
+@media(max-width:380px){
+  .profile-name{font-size:19px;}
+}
+
+.profile-title{
+  font-size:13px;
+  color:var(--text-secondary);
+  letter-spacing:.06em;
+  line-height:1.5;
+}
+
+.profile-divider{
+  width:60px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:16px auto 0;
+}
+
+/* ===== LINKS LIST ===== */
+.links-list{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  margin-bottom:40px;
+}
+
+.link-item{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  width:100%;
+  padding:18px 22px;
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  text-decoration:none;
+  color:var(--text-primary);
+  transition:all .3s cubic-bezier(.4,0,.2,1);
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+
+.link-item::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(200,169,110,.04) 0%,transparent 50%);
+  opacity:0;
+  transition:opacity .3s ease;
+}
+
+.link-item:hover{
+  border-color:var(--border-hover);
+  background:var(--bg-card-hover);
+  transform:translateY(-2px);
+  box-shadow:0 8px 32px rgba(200,169,110,.12),0 2px 8px rgba(0,0,0,.3);
+}
+
+.link-item:hover::before{
+  opacity:1;
+}
+
+.link-item:active{
+  transform:translateY(0);
+}
+
+/* Primary CTA */
+.link-item.primary{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dark) 100%);
+  border-color:var(--gold-light);
+  color:var(--bg-deep);
+}
+
+.link-item.primary .link-icon{
+  background:rgba(13,10,7,.2);
+  color:var(--bg-deep);
+}
+
+.link-item.primary .link-label{
+  color:var(--bg-deep);
+  font-weight:700;
+}
+
+.link-item.primary .link-arrow{
+  color:var(--bg-deep);
+}
+
+.link-item.primary:hover{
+  background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 100%);
+  box-shadow:0 8px 32px rgba(200,169,110,.3),0 2px 8px rgba(0,0,0,.3);
+  transform:translateY(-2px);
+}
+
+.link-icon{
+  width:42px;
+  height:42px;
+  border-radius:10px;
+  background:rgba(200,169,110,.1);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  color:var(--gold);
+  transition:background .3s ease;
+}
+
+.link-item:hover .link-icon{
+  background:rgba(200,169,110,.18);
+}
+
+.link-text{
+  flex:1;
+  position:relative;
+  z-index:1;
+}
+
+.link-label{
+  font-family:'Inter',sans-serif;
+  font-size:15px;
+  font-weight:700;
+  color:var(--text-primary);
+  display:block;
+  letter-spacing:.02em;
+  line-height:1.3;
+}
+
+@media(max-width:380px){
+  .link-label{font-size:14px;}
+  .link-desc{font-size:11px;}
+  .link-item{padding:16px 16px;}
+  .link-icon{width:38px;height:38px;}
+}
+
+.link-desc{
+  font-size:12px;
+  color:var(--text-muted);
+  margin-top:2px;
+  letter-spacing:.02em;
+}
+
+.link-item.primary .link-desc{
+  color:rgba(13,10,7,.6);
+}
+
+.link-arrow{
+  flex-shrink:0;
+  color:var(--text-muted);
+  transition:transform .3s ease,color .3s ease;
+  position:relative;
+  z-index:1;
+}
+
+.link-item:hover .link-arrow{
+  transform:translateX(3px);
+  color:var(--gold);
+}
+
+/* ===== SOCIAL ICONS ===== */
+.social-row{
+  display:flex;
+  gap:16px;
+  margin-bottom:32px;
+}
+
+.social-btn{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--text-secondary);
+  text-decoration:none;
+  transition:all .3s ease;
+  cursor:pointer;
+}
+
+.social-btn:hover{
+  border-color:var(--gold);
+  color:var(--gold);
+  background:var(--bg-card-hover);
+  transform:translateY(-2px);
+  box-shadow:0 4px 16px rgba(200,169,110,.15);
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  text-align:center;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  width:100%;
+}
+
+.footer-brand{
+  font-family:'Inter',sans-serif;
+  font-size:11px;
+  color:var(--text-muted);
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+
+.footer-sub{
+  font-size:11px;
+  color:var(--text-muted);
+  margin-top:4px;
+  opacity:.6;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInDown{
+  from{opacity:0;transform:translateY(-16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes ringPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(200,169,110,.15)}
+  50%{box-shadow:0 0 20px 4px rgba(200,169,110,.1)}
+}
+
+.link-item{
+  animation:fadeInUp .5s ease both;
+}
+.link-item:nth-child(1){animation-delay:.1s}
+.link-item:nth-child(2){animation-delay:.18s}
+.link-item:nth-child(3){animation-delay:.26s}
+.link-item:nth-child(4){animation-delay:.34s}
+.link-item:nth-child(5){animation-delay:.42s}
+.link-item:nth-child(6){animation-delay:.50s}
+
+.social-row{
+  animation:fadeInUp .5s ease both;
+  animation-delay:.6s;
+}
+
+.footer{
+  animation:fadeInUp .5s ease both;
+  animation-delay:.7s;
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- PROFILE -->
+  <div class="profile">
+    <div class="avatar-ring">
+      <div class="avatar-inner">
+        <img src="https://i.postimg.cc/W4VrHb08/logo-dias-adv-completa.png" alt="Dias Advocacia &amp; Consultoria — Logo" loading="eager"/>
+      </div>
+    </div>
+    <h1 class="profile-name">Dias Advocacia &amp; Consultoria</h1>
+    <p class="profile-title">Soluções Jurídicas Completas para<br>Empresas e Pessoas Físicas</p>
+    <div class="profile-divider"></div>
+  </div>
+
+  <!-- LINKS -->
+  <div class="links-list">
+
+    <!-- 1. Falar com advogado (Primary CTA) -->
+    <a href="https://wa.me/5591936180507?text=vim%20pelo%20link%20na%20bio%20e%20desejo%20saber%20mais%20sobre%20o%20escrit%C3%B3rio" class="link-item primary" target="_blank" rel="noopener noreferrer" id="link-whatsapp" aria-label="Falar com um advogado pelo WhatsApp">
+      <div class="link-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">Falar com Advogado</span>
+        <span class="link-desc">Atendimento rápido por WhatsApp</span>
+      </div>
+      <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+
+    <!-- 2. Revisão de Parcelamentos Federais -->
+    <a href="https://rpf.diaslaw.com.br/" class="link-item" target="_blank" rel="noopener noreferrer" id="link-parcelamentos" aria-label="Revisão de Parcelamentos Federais">
+      <div class="link-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">Revisão de Parcelamentos Federais</span>
+        <span class="link-desc">Reduza seus débitos tributários</span>
+      </div>
+      <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+
+    <!-- 3. Redução de IPTU em Belém -->
+    <a href="https://reviptu.diaslaw.com.br/" class="link-item" target="_blank" rel="noopener noreferrer" id="link-iptu" aria-label="Redução de IPTU em Belém">
+      <div class="link-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">Redução de IPTU em Belém</span>
+        <span class="link-desc">Pague menos imposto sobre seu imóvel</span>
+      </div>
+      <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+
+    <!-- 4. Defesa em Autuações Ambientais -->
+    <a href="https://ambiental.diaslaw.com.br/" class="link-item" target="_blank" rel="noopener noreferrer" id="link-ambiental" aria-label="Defesa em Autuações Ambientais">
+      <div class="link-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">Defesa em Autuações Ambientais</span>
+        <span class="link-desc">IBAMA · SEMAS · ADEPARÁ</span>
+      </div>
+      <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+
+    <!-- 5. Site Institucional -->
+    <a href="https://diaslaw.com.br" class="link-item" target="_blank" rel="noopener noreferrer" id="link-site" aria-label="Acesse nosso site institucional">
+      <div class="link-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">Acesse Nosso Site Institucional</span>
+        <span class="link-desc">Conheça o escritório</span>
+      </div>
+      <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+
+    <!-- 6. Onde Estamos Localizados -->
+    <a href="https://share.google/xOH65iFtetSAs0a0w" class="link-item" target="_blank" rel="noopener noreferrer" id="link-localizacao" aria-label="Onde estamos localizados">
+      <div class="link-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">Onde Estamos Localizados</span>
+        <span class="link-desc">Sede em Belém — PA</span>
+      </div>
+      <svg class="link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+
+  </div>
+
+  <!-- SOCIAL ICONS -->
+  <div class="social-row">
+    <a href="https://www.instagram.com/diasadvocacialaw" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    <a href="mailto:contato@diaslaw.com.br" class="social-btn" aria-label="E-mail: contato@diaslaw.com.br">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </a>
+    <a href="tel:+5591936180507" class="social-btn" aria-label="Telefone">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p class="footer-brand">Dias Advocacia &amp; Consultoria</p>
+    <p class="footer-sub">CNPJ 24.824.741/0001-55</p>
+    <p class="footer-sub">&copy; 2025 — Todos os direitos reservados</p>
+  </div>
+
+</div>
+
+</body>
+</html>
